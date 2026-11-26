@@ -1,0 +1,23 @@
+# Dependências do Node.js
+node_modules/
+
+# Variáveis de ambiente e senhas (Locaweb SMTP / Sanity)
+.env
+*.env
+
+# Arquivo local de persistência de votos
+votos.json
+backend/votos.json
+
+# Logs do sistema e do Node
+logs
+*.log
+npm-debug.log*
+
+# Arquivos de IDEs e editores (WebStorm / VS Code)
+.idea/
+.vscode/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db

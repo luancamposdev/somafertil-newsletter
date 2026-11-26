@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somafertil Newsletter - Painel e Preview</title>
+</head>
+<body id="topo" style="margin: 0; padding: 0; background-color: #FCEEE8; font-family: 'Segoe UI', Arial, sans-serif; color: #333333; scroll-behavior: smooth;">
+
+<!-- Painel de Controle Superior (Exclusivo para disparo - NÃO vai para o e-mail) -->
+<div id="painel-controle" style="background: #1e293b; color: #fff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 9999; box-shadow: 0 4px 12px rgba(0,0,0,0.2); font-family: sans-serif;">
+    <div>
+        <label style="font-size: 14px; font-weight: bold;">Assunto do E-mail:</label>
+        <input type="text" id="input-assunto" value="Somafertil News" style="padding: 8px 12px; border-radius: 6px; border: none; width: 280px; margin-left: 10px; font-size: 14px;">
+    </div>
+    <div>
+        <span id="status-envio" style="margin-right: 15px; font-size: 13px; color: #fde047;"></span>
+        <button type="button" id="btn-disparar" style="background: #16a34a; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px;">🚀 Enviar para os grupos</button>
+    </div>
+</div>
+
+<!-- ÁREA DO E-MAIL -->
+<div id="area-email" style="background-color: #FCEEE8; padding: 20px 0;">
+
+    <table id="topo-email" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #FCEEE8; table-layout: fixed;">
+        <tr>
+            <td align="center">
+
+                <table width="650" border="0" cellspacing="0" cellpadding="0" style="max-width: 650px; width: 100%; background-color: #FFFFFF; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);">
+
+                    <!-- CABEÇALHO -->
+                    <tr>
+                        <td style="background-color: #E84E24; padding: 16px 20px; text-align: center;">
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td align="center" style="font-size: 28px; font-weight: 800; color: #FFFFFF; font-family: 'Segoe UI', Arial, sans-serif; letter-spacing: -0.5px;">
+                                        Somafertil <span style="font-family: Georgia, serif; font-style: italic; font-weight: 400; opacity: 0.9;">News</span>
+                                    </td>
+                                    <td width="70" align="right" style="vertical-align: middle;">
+                                        <div style="background: #D9232E; color: #fff; font-size: 9px; font-weight: bold; padding: 6px 8px; border-radius: 4px; text-align: center; line-height: 1.1; border: 1px solid rgba(255,255,255,0.4); display: inline-block;">
+                                            Great<br>Place<br>To Work
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- CONTEÚDO PRINCIPAL -->
+                    <tr>
+                        <td style="padding: 30px 40px;">
+
+                            <div class="data-edicao" style="color: #E84E24; font-size: 13px; font-weight: bold; margin-bottom: 15px;">Carregando edição...</div>
+
+                            <div class="intro" style="margin-bottom: 30px;">
+                                <h2 style="color: #0056A3; font-size: 18px; margin: 0 0 12px 0; font-family: 'Segoe UI', Arial, sans-serif;">Mensagem da Diretoria</h2>
+                                <p style="font-size: 13px; color: #555; margin: 0 0 12px 0; line-height: 1.5; font-family: 'Segoe UI', Arial, sans-serif;">Carregando dados do Sanity...</p>
+                            </div>
+
+                            <!-- 4 CARDS DE NAVEGAÇÃO -->
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 30px;">
+                                <tr>
+                                    <td class="cards-container"></td>
+                                </tr>
+                            </table>
+
+                            <!-- CONTAINER DE SEÇÕES DE DESTAQUE -->
+                            <div id="container-destaques"></div>
+
+                            <!-- SEÇÃO COLABORADORES -->
+                            <div id="colaboradores" style="margin-bottom: 35px;">
+                                <div id="banner-colaboradores" style="background-color: #E84E24; color: #FFFFFF; text-align: center; padding: 10px; font-weight: bold; font-size: 15px; letter-spacing: 0.5px; margin: 0 -40px 20px -40px;">
+                                    👥 DESTAQUES DO MÊS
+                                </div>
+                                <div style="background-color: #DFE4E8; padding: 25px; border-radius: 8px;">
+                                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                            <td width="45%" style="vertical-align: top;">
+                                                <div class="galeria-vertical" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                                            </td>
+                                            <td width="10%" style="font-size: 1px; line-height: 1px;">&nbsp;</td>
+                                            <td width="45%" style="vertical-align: top;">
+                                                <div class="colaboradores-texto">
+                                                    <h3 style="color: #E84E24; font-size: 18px; margin: 0 0 10px 0; font-family: 'Segoe UI', Arial, sans-serif;">COLABORADORES</h3>
+                                                    <p style="font-size: 13px; color: #444; margin: 0 0 12px 0; line-height: 1.5; font-family: 'Segoe UI', Arial, sans-serif;">Carregando...</p>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <div style="text-align: right; margin-top: 15px;">
+                                        <a href="#topo-email" style="background-color: #E84E24; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 16px; border-radius: 20px; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif;">Voltar ao topo</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    <!-- RODAPÉ -->
+                    <tr>
+                        <td style="background-color: #E84E24; color: #FFFFFF; padding: 15px 25px;">
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td style="font-size: 20px; font-weight: 800; color: #FFFFFF; font-family: 'Segoe UI', Arial, sans-serif;">
+                                        Somafertil <span style="font-family: Georgia, serif; font-style: italic; font-weight: 400; opacity: 0.9;">News</span>
+                                    </td>
+                                    <td id="footer-edicao" align="center" style="font-size: 12px; color: #FFFFFF; font-family: 'Segoe UI', Arial, sans-serif;">
+                                        Comunicação Interna
+                                    </td>
+                                    <td align="right">
+                                        <div style="background: #D9232E; color: #fff; font-size: 9px; font-weight: bold; padding: 6px 8px; border-radius: 4px; text-align: center; line-height: 1.1; border: 1px solid rgba(255,255,255,0.4); display: inline-block;">
+                                            GPTW
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- PESQUISA DE SATISFAÇÃO -->
+                    <tr>
+                        <td id="secao-pesquisa" style="background-color: #DFE4E8; padding: 20px; text-align: center; border-top: 1px solid #ccc;">
+                            <h4 style="color: #E84E24; font-size: 14px; margin: 0 0 12px 0; font-family: 'Segoe UI', Arial, sans-serif;">Pesquisa de satisfação</h4>
+                            <div style="display: inline-block;">
+                                <button type="button" class="opcao-voto" data-voto="Gostei!" style="background: transparent; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer; margin: 0 5px;">Gostei!</button>
+                                <button type="button" class="opcao-voto" data-voto="Mais ou menos" style="background: transparent; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer; margin: 0 5px;">Mais ou menos</button>
+                                <button type="button" class="opcao-voto" data-voto="Não Gostei" style="background: transparent; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer; margin: 0 5px;">Não Gostei</button>
+                                <button type="button" id="btnEnviarVoto" style="background-color: transparent; border: none; color: #b02a0c; font-weight: 800; font-size: 13px; cursor: pointer; padding: 6px 12px; margin-left: 5px;">Enviar</button>
+                            </div>
+                            <p id="msg-pesquisa" style="margin: 12px 0 0 0; font-size: 13px; font-weight: bold; color: #0056A3; font-family: 'Segoe UI', Arial, sans-serif;"></p>
+                        </td>
+                    </tr>
+
+                    <!-- COPYRIGHT -->
+                    <tr>
+                        <td style="text-align: center; font-size: 10px; color: #888; padding: 20px; line-height: 1.4; font-family: 'Segoe UI', Arial, sans-serif;">
+                            Você está recebendo este e-mail por fazer parte da equipe Somafertil.<br>
+                            Somafertil - Comunicação Interna © 2026
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+    const PROJECT_ID = 'gt7rotgg';
+    const DATASET = 'production';
+
+    async function carregarNewsletterDoSanity() {
+        const query = encodeURIComponent(`
+        *[_type == "newsletter"] | order(_updatedAt desc)[0] {
+          assuntoEmail,
+          edicao,
+          tituloIntro,
+          mensagemDiretoria,
+          cardsNavegacao[] {
+            titulo,
+            resumo,
+            linkAncora,
+            "imagemUrl": imagem.asset->url
+          },
+          secoesDestaque[] {
+            banner,
+            titulo,
+            colunaEsquerda,
+            colunaDireita,
+            "imagemUrl": imagem.asset->url
+          },
+          colaboradores {
+            banner,
+            titulo,
+            texto,
+            "fotosUrls": fotos[].asset->url
+          }
+        }
+      `);
+
+        const url = `https://${PROJECT_ID}.api.sanity.io/v2021-10-21/data/query/${DATASET}?query=${query}`;
+
+        try {
+            const res = await fetch(url);
+            const { result: dados } = await res.json();
+
+            if (!dados) {
+                console.warn('Nenhum dado retornado do Sanity.');
+                return;
+            }
+
+            if (dados.assuntoEmail) document.getElementById('input-assunto').value = dados.assuntoEmail;
+            if (dados.edicao) {
+                document.querySelector('.data-edicao').textContent = dados.edicao;
+                document.getElementById('footer-edicao').textContent = dados.edicao;
+            }
+
+            if (dados.mensagemDiretoria) {
+                const paragrafos = dados.mensagemDiretoria.split('\n').filter(p => p.trim() !== '').map(p => `<p style="font-size: 13px; color: #555; margin: 0 0 12px 0; line-height: 1.5; font-family: 'Segoe UI', Arial, sans-serif;">${p}</p>`).join('');
+                document.querySelector('.intro').innerHTML = `<h2 style="color: #0056A3; font-size: 18px; margin: 0 0 12px 0; font-family: 'Segoe UI', Arial, sans-serif;">${dados.tituloIntro || 'Mensagem da Diretoria'}</h2>${paragrafos}`;
+            }
+
+            if (dados.cardsNavegacao && dados.cardsNavegacao.length > 0) {
+                let cardsHtml = '<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr>';
+                dados.cardsNavegacao.forEach((card, i) => {
+                    if (i > 0 && i % 2 === 0) cardsHtml += '</tr><tr><td height="15" colspan="3"></td></tr><tr>';
+                    else if (i > 0) cardsHtml += '<td width="20"></td>';
+
+                    cardsHtml += `
+                      <td width="48%" style="vertical-align: top;">
+                        <a href="${card.linkAncora || '#'}" style="text-decoration: none; display: block; border-radius: 14px; overflow: hidden; background: #0056A3 url('${card.imagemUrl || ''}') no-repeat center center; background-size: cover; height: 145px; position: relative;">
+                          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 86, 163, 0.95) 25%, rgba(0, 0, 0, 0.25) 100%);"></div>
+                          <div style="position: relative; z-index: 2; padding: 15px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; color: #FFFFFF;">
+                            <h3 style="font-size: 15px; margin: 0 0 4px 0; font-family: 'Segoe UI', Arial, sans-serif;">${card.titulo || ''}</h3>
+                            <p style="font-size: 11px; opacity: 0.9; margin: 0; line-height: 1.3; font-family: 'Segoe UI', Arial, sans-serif;">${card.resumo || ''}</p>
+                            <div style="position: absolute; bottom: 12px; right: 12px; width: 28px; height: 28px; background-color: #E84E24; color: #FFFFFF; border-radius: 6px; text-align: center; line-height: 28px; font-size: 18px; font-weight: bold;">+</div>
+                          </div>
+                        </a>
+                      </td>
+                    `;
+                });
+                cardsHtml += '</tr></table>';
+                document.querySelector('.cards-container').innerHTML = cardsHtml;
+            }
+
+            if (dados.secoesDestaque) {
+                document.getElementById('container-destaques').innerHTML = dados.secoesDestaque.map((sec, index) => `
+                <div id="secao-${index}" style="margin-bottom: 35px;">
+                  <div style="background-color: #E84E24; color: #FFFFFF; text-align: center; padding: 10px; font-weight: bold; font-size: 15px; letter-spacing: 0.5px; margin: 0 -40px 0 -40px;">
+                    📄 ${sec.banner || 'DESTAQUES DO MÊS'}
+                  </div>
+                  <div style="background-color: #DFE4E8; padding: 25px; border-radius: 0 0 8px 8px;">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 18px;">
+                      <tr>
+                        <td width="48%" style="vertical-align: middle;">
+                          <img src="${sec.imagemUrl || ''}" alt="${sec.titulo || ''}" style="width: 100%; height: 120px; object-fit: cover; border-radius: 12px; display: block;">
+                        </td>
+                        <td width="4%" style="font-size: 1px; line-height: 1px;">&nbsp;</td>
+                        <td width="48%" style="vertical-align: middle;">
+                          <div style="font-size: 20px; font-weight: 800; color: #111; line-height: 1.2; text-transform: uppercase; font-family: 'Segoe UI', Arial, sans-serif;">${sec.titulo || ''}</div>
+                        </td>
+                      </tr>
+                    </table>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="48%" style="vertical-align: top; font-size: 13px; color: #444; line-height: 1.5; font-family: 'Segoe UI', Arial, sans-serif;">
+                          ${sec.colunaEsquerda || ''}
+                        </td>
+                        <td width="4%" style="font-size: 1px; line-height: 1px;">&nbsp;</td>
+                        <td width="48%" style="vertical-align: top; font-size: 13px; color: #444; line-height: 1.5; font-family: 'Segoe UI', Arial, sans-serif;">
+                          ${sec.colunaDireita || ''}
+                        </td>
+                      </tr>
+                    </table>
+                    <div style="text-align: right; margin-top: 15px;">
+                      <a href="#topo-email" style="background-color: #E84E24; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 16px; border-radius: 20px; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif;">Voltar ao topo</a>
+                    </div>
+                  </div>
+                </div>
+              `).join('');
+            }
+
+            if (dados.colaboradores) {
+                const col = dados.colaboradores;
+                document.getElementById('banner-colaboradores').textContent = `👥 ${col.banner || 'DESTAQUES DO MÊS'}`;
+                const textoCol = (col.texto || '').split('\n').filter(p => p.trim() !== '').map(p => `<p style="font-size: 13px; color: #444; margin: 0 0 12px 0; line-height: 1.5; font-family: 'Segoe UI', Arial, sans-serif;">${p}</p>`).join('');
+                document.querySelector('.colaboradores-texto').innerHTML = `<h3 style="color: #E84E24; font-size: 18px; margin: 0 0 10px 0; font-family: 'Segoe UI', Arial, sans-serif;">${col.titulo || 'COLABORADORES'}</h3>${textoCol}`;
+
+                if (col.fotosUrls) {
+                    document.querySelector('.galeria-vertical').innerHTML = col.fotosUrls
+                        .map(imgUrl => `<img src="${imgUrl}" alt="Colaborador" style="width: 100%; height: 105px; object-fit: cover; border-radius: 10px; display: block;">`)
+                        .join('');
+                }
+            }
+
+            ativarRolagemSuave();
+
+        } catch (erro) {
+            console.error('Erro ao buscar dados do Sanity:', erro);
+        }
+    }
+
+    function ativarRolagemSuave() {
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function (e) {
+                const alvoId = this.getAttribute('href');
+                if (alvoId === '#topo-email' || alvoId === '#topo') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (alvoId.length > 1) {
+                    const destino = document.querySelector(alvoId);
+                    if (destino) {
+                        e.preventDefault();
+                        destino.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    }
+
+    carregarNewsletterDoSanity();
+
+    // Envio de Voto para o Servidor (/votar)
+    let votoSelecionado = null;
+    const botoesVoto = document.querySelectorAll('.opcao-voto');
+    const msgPesquisa = document.getElementById('msg-pesquisa');
+
+    botoesVoto.forEach(btn => {
+        btn.addEventListener('click', () => {
+            botoesVoto.forEach(b => {
+                b.style.background = 'transparent';
+                b.style.color = '#E84E24';
+            });
+            btn.style.background = '#E84E24';
+            btn.style.color = '#FFFFFF';
+            votoSelecionado = btn.dataset.voto;
+            msgPesquisa.textContent = '';
+        });
+    });
+
+    document.getElementById('btnEnviarVoto').addEventListener('click', async () => {
+        if (!votoSelecionado) {
+            msgPesquisa.textContent = 'Por favor, selecione uma opção antes de enviar.';
+            return;
+        }
+
+        try {
+            const resposta = await fetch('http://localhost:3000/votar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ voto: votoSelecionado })
+            });
+            const dados = await resposta.json();
+            msgPesquisa.textContent = dados.mensagem;
+        } catch (erro) {
+            msgPesquisa.textContent = 'Erro ao registrar voto no servidor.';
+        }
+    });
+
+    // Botão de Disparo Locaweb
+    document.getElementById('btn-disparar').addEventListener('click', async () => {
+        const botao = document.getElementById('btn-disparar');
+        const status = document.getElementById('status-envio');
+        const assunto = document.getElementById('input-assunto').value;
+        const htmlDoEmail = document.getElementById('area-email').innerHTML;
+
+        if (!confirm('Deseja disparar esta newsletter para os grupos da Somafertil?')) return;
+
+        botao.disabled = true;
+        status.textContent = 'Enviando...';
+
+        try {
+            const resposta = await fetch('http://localhost:3000/enviar-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ assunto, html: htmlDoEmail })
+            });
+            const dados = await resposta.json();
+            status.textContent = dados.mensagem;
+        } catch (erro) {
+            status.textContent = 'Erro de conexão com o backend (porta 3000).';
+        } finally {
+            botao.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>
