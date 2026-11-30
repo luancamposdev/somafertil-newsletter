@@ -19,7 +19,7 @@
     </div>
 </div>
 
-<!-- CONTAINER PRINCIPAL DO E-MAIL (Compatível com Gmail) -->
+<!-- CONTAINER PRINCIPAL DO E-MAIL (Compatível com Gmail e Locaweb) -->
 <div id="area-email" style="background-color: #FCEEE8; padding: 20px 0; width: 100%;">
     <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #FCEEE8;">
         <tr>
@@ -255,22 +255,45 @@
                 document.querySelector('.intro').innerHTML = `<h2 style="color: #0056A3; font-size: 18px; margin: 0 0 12px 0; font-family: 'Segoe UI', Arial, sans-serif;">${dados.tituloIntro || 'Mensagem da Diretoria'}</h2>${paragrafos}`;
             }
 
+            // CARDS DE NAVEGAÇÃO 100% SEGUROS PARA GMAIL E LOCAWEB (Tabela Pura)
             if (dados.cardsNavegacao && dados.cardsNavegacao.length > 0) {
                 let cardsHtml = '<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr>';
                 dados.cardsNavegacao.forEach((card, i) => {
                     if (i > 0 && i % 2 === 0) cardsHtml += '</tr><tr><td height="15" colspan="3"></td></tr><tr>';
-                    else if (i > 0) cardsHtml += '<td width="20"></td>';
+                    else if (i > 0) cardsHtml += '<td width="16"></td>';
 
-                    // URL completa para o e-mail não quebrar ou gerar aviso de link suspeito na Locaweb
+                    const imgCard = card.imagemUrl ? `${card.imagemUrl}?w=300&h=140&fit=crop` : '';
+
                     cardsHtml += `
-                      <td width="48%" style="vertical-align: top;">
-                        <a href="https://somafertil-newsletter.onrender.com/#secao-${i}" style="text-decoration: none; display: block; border-radius: 8px; overflow: hidden; background: #0056A3 url('${card.imagemUrl || ''}') no-repeat center center; background-size: cover; height: 145px; position: relative;">
-                          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 86, 163, 0.95) 25%, rgba(0, 0, 0, 0.25) 100%);"></div>
-                          <div style="position: relative; z-index: 2; padding: 15px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; color: #FFFFFF;">
-                            <h3 style="font-size: 15px; margin: 0 0 4px 0; font-family: 'Segoe UI', Arial, sans-serif;">${card.titulo || ''}</h3>
-                            <p style="font-size: 11px; opacity: 0.9; margin: 0; line-height: 1.3; font-family: 'Segoe UI', Arial, sans-serif;">${card.resumo || ''}</p>
-                            <div style="position: absolute; bottom: 12px; right: 12px; width: 28px; height: 28px; background-color: #E84E24; color: #FFFFFF; border-radius: 6px; text-align: center; line-height: 28px; font-size: 18px; font-weight: bold;">+</div>
-                          </div>
+                      <td width="48%" valign="top" style="background-color: #0056A3; border-radius: 8px; overflow: hidden;">
+                        <a href="https://somafertil-newsletter.onrender.com/#secao-${i}" style="text-decoration: none; color: #FFFFFF; display: block;">
+                          <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #0056A3; border-radius: 8px;">
+                            ${imgCard ? `
+                            <tr>
+                              <td style="padding: 0;">
+                                <img src="${imgCard}" alt="${card.titulo || ''}" width="275" style="width: 100%; height: auto; display: block; border: 0; border-radius: 8px 8px 0 0;">
+                              </td>
+                            </tr>` : ''}
+                            <tr>
+                              <td style="padding: 12px 15px; background-color: #0056A3; border-radius: ${imgCard ? '0 0 8px 8px' : '8px'};">
+                                <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                  <tr>
+                                    <td valign="middle" align="left">
+                                      <div style="font-size: 14px; font-weight: bold; color: #FFFFFF; margin: 0 0 4px 0; font-family: Arial, sans-serif;">${card.titulo || ''}</div>
+                                      <div style="font-size: 11px; color: #E2E8F0; margin: 0; line-height: 1.3; font-family: Arial, sans-serif;">${card.resumo || ''}</div>
+                                    </td>
+                                    <td width="32" valign="middle" align="right">
+                                      <table border="0" cellspacing="0" cellpadding="0">
+                                        <tr>
+                                          <td align="center" valign="middle" style="width: 26px; height: 26px; background-color: #E84E24; color: #FFFFFF; border-radius: 6px; font-size: 16px; font-weight: bold; font-family: Arial, sans-serif;">+</td>
+                                        </tr>
+                                      </table>
+                                    </td>
+                                  </tr>
+                                </table>
+                              </td>
+                            </tr>
+                          </table>
                         </a>
                       </td>
                     `;
@@ -280,52 +303,55 @@
             }
 
             if (dados.secoesDestaque) {
-                document.getElementById('container-destaques').innerHTML = dados.secoesDestaque.map((sec, index) => `
-                <table id="secao-${index}" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 35px; scroll-margin-top: 20px;">
-                  <tr>
-                    <td>
-                      <div style="background-color: #E84E24; color: #FFFFFF; text-align: center; padding: 10px; font-weight: bold; font-size: 14px; letter-spacing: 0.5px; border-radius: 6px 6px 0 0;">
-                        📄 ${sec.banner || 'DESTAQUES DO MÊS'}
-                      </div>
-                      <table width="100%" border="0" cellspacing="0" cellpadding="25" style="background-color: #DFE4E8; border-radius: 0 0 8px 8px;">
-                        <tr>
-                          <td>
-                            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 18px;">
-                              <tr>
-                                <td width="48%" style="vertical-align: middle;">
-                                  <img src="${sec.imagemUrl || ''}" alt="${sec.titulo || ''}" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px; display: block;">
-                                </td>
-                                <td width="4%" style="font-size: 1px; line-height: 1px;">&nbsp;</td>
-                                <td width="48%" style="vertical-align: middle;">
-                                  <div style="font-size: 18px; font-weight: 800; color: #111; line-height: 1.2; text-transform: uppercase; font-family: 'Segoe UI', Arial, sans-serif;">${sec.titulo || ''}</div>
-                                </td>
-                              </tr>
-                            </table>
-                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                              <tr>
-                                <td width="48%" style="vertical-align: top; font-size: 13px; color: #444; line-height: 1.5; font-family: 'Segoe UI', Arial, sans-serif;">
-                                  ${sec.colunaEsquerda || ''}
-                                </td>
-                                <td width="4%" style="font-size: 1px; line-height: 1px;">&nbsp;</td>
-                                <td width="48%" style="vertical-align: top; font-size: 13px; color: #444; line-height: 1.5; font-family: 'Segoe UI', Arial, sans-serif;">
-                                  ${sec.colunaDireita || ''}
-                                </td>
-                              </tr>
-                            </table>
-                            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top: 15px;">
-                              <tr>
-                                <td align="right">
-                                  <a href="https://somafertil-newsletter.onrender.com/#topo" style="background-color: #E84E24; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 16px; border-radius: 20px; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif;">Voltar ao topo</a>
-                                </td>
-                              </tr>
-                            </table>
-                          </td>
-                        </tr>
-                      </table>
-                    </td>
-                  </tr>
-                </table>
-              `).join('');
+                document.getElementById('container-destaques').innerHTML = dados.secoesDestaque.map((sec, index) => {
+                    const imgSec = sec.imagemUrl ? `${sec.imagemUrl}?w=300&h=160&fit=crop` : '';
+                    return `
+                    <table id="secao-${index}" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 35px; scroll-margin-top: 20px;">
+                      <tr>
+                        <td>
+                          <div style="background-color: #E84E24; color: #FFFFFF; text-align: center; padding: 10px; font-weight: bold; font-size: 14px; letter-spacing: 0.5px; border-radius: 6px 6px 0 0;">
+                            📄 ${sec.banner || 'DESTAQUES DO MÊS'}
+                          </div>
+                          <table width="100%" border="0" cellspacing="0" cellpadding="25" style="background-color: #DFE4E8; border-radius: 0 0 8px 8px;">
+                            <tr>
+                              <td>
+                                <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 18px;">
+                                  <tr>
+                                    <td width="48%" style="vertical-align: middle;">
+                                      ${imgSec ? `<img src="${imgSec}" alt="${sec.titulo || ''}" width="260" style="width: 100%; height: auto; display: block; border-radius: 8px;">` : ''}
+                                    </td>
+                                    <td width="4%" style="font-size: 1px; line-height: 1px;">&nbsp;</td>
+                                    <td width="48%" style="vertical-align: middle;">
+                                      <div style="font-size: 18px; font-weight: 800; color: #111; line-height: 1.2; text-transform: uppercase; font-family: 'Segoe UI', Arial, sans-serif;">${sec.titulo || ''}</div>
+                                    </td>
+                                  </tr>
+                                </table>
+                                <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                  <tr>
+                                    <td width="48%" style="vertical-align: top; font-size: 13px; color: #444; line-height: 1.5; font-family: 'Segoe UI', Arial, sans-serif;">
+                                      ${sec.colunaEsquerda || ''}
+                                    </td>
+                                    <td width="4%" style="font-size: 1px; line-height: 1px;">&nbsp;</td>
+                                    <td width="48%" style="vertical-align: top; font-size: 13px; color: #444; line-height: 1.5; font-family: 'Segoe UI', Arial, sans-serif;">
+                                      ${sec.colunaDireita || ''}
+                                    </td>
+                                  </tr>
+                                </table>
+                                <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top: 15px;">
+                                  <tr>
+                                    <td align="right">
+                                      <a href="https://somafertil-newsletter.onrender.com/#topo" style="background-color: #E84E24; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 16px; border-radius: 20px; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif;">Voltar ao topo</a>
+                                    </td>
+                                  </tr>
+                                </table>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  `;
+                }).join('');
             }
 
             if (dados.colaboradores) {
@@ -336,7 +362,10 @@
 
                 if (col.fotosUrls) {
                     document.querySelector('.galeria-vertical').innerHTML = col.fotosUrls
-                        .map(imgUrl => `<img src="${imgUrl}" alt="Colaborador" style="width: 100%; height: 100px; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 8px;">`)
+                        .map(imgUrl => {
+                            const fotoCol = `${imgUrl}?w=260&h=130&fit=crop`;
+                            return `<img src="${fotoCol}" alt="Colaborador" width="260" style="width: 100%; height: auto; border-radius: 6px; display: block; margin-bottom: 8px;">`;
+                        })
                         .join('');
                 }
             }
