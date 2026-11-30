@@ -15,7 +15,7 @@
     </div>
     <div>
         <span id="status-envio" style="margin-right: 15px; font-size: 13px; color: #fde047;"></span>
-        <button type="button" id="btn-disparar" style="background: #16a34a; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px;">🚀 Enviar para os grupos</button>
+        <button type="button" id="btn-disparar" style="background: #16a34a; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px;">🚀 Disparar Newsletter</button>
     </div>
 </div>
 
@@ -122,10 +122,9 @@
                         <td id="secao-pesquisa" style="background-color: #DFE4E8; padding: 20px; text-align: center; border-top: 1px solid #ccc;">
                             <h4 style="color: #E84E24; font-size: 14px; margin: 0 0 12px 0; font-family: 'Segoe UI', Arial, sans-serif;">Pesquisa de satisfação</h4>
                             <div style="display: inline-block;">
-                                <button type="button" class="opcao-voto" data-voto="Gostei!" style="background: transparent; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer; margin: 0 5px;">Gostei!</button>
-                                <button type="button" class="opcao-voto" data-voto="Mais ou menos" style="background: transparent; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer; margin: 0 5px;">Mais ou menos</button>
-                                <button type="button" class="opcao-voto" data-voto="Não Gostei" style="background: transparent; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer; margin: 0 5px;">Não Gostei</button>
-                                <button type="button" id="btnEnviarVoto" style="background-color: transparent; border: none; color: #b02a0c; font-weight: 800; font-size: 13px; cursor: pointer; padding: 6px 12px; margin-left: 5px;">Enviar</button>
+                                <a href="https://somafertil-newsletter.onrender.com/?voto=Gostei!#secao-pesquisa" class="opcao-voto" data-voto="Gostei!" style="text-decoration: none; display: inline-block; background: transparent; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 6px; margin: 0 5px; font-family: 'Segoe UI', Arial, sans-serif;">Gostei!</a>
+                                <a href="https://somafertil-newsletter.onrender.com/?voto=Mais%20ou%20menos#secao-pesquisa" class="opcao-voto" data-voto="Mais ou menos" style="text-decoration: none; display: inline-block; background: transparent; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 6px; margin: 0 5px; font-family: 'Segoe UI', Arial, sans-serif;">Mais ou menos</a>
+                                <a href="https://somafertil-newsletter.onrender.com/?voto=N%C3%A3o%20Gostei#secao-pesquisa" class="opcao-voto" data-voto="Não Gostei" style="text-decoration: none; display: inline-block; background: transparent; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 6px; margin: 0 5px; font-family: 'Segoe UI', Arial, sans-serif;">Não Gostei</a>
                             </div>
                             <p id="msg-pesquisa" style="margin: 12px 0 0 0; font-size: 13px; font-weight: bold; color: #0056A3; font-family: 'Segoe UI', Arial, sans-serif;"></p>
                         </td>
@@ -299,41 +298,50 @@
 
     carregarNewsletterDoSanity();
 
-    // Envio de Voto para o Servidor (/votar) com rota relativa
-    let votoSelecionado = null;
-    const botoesVoto = document.querySelectorAll('.opcao-voto');
+    // Lógica unificada de votação (via link do e-mail ou clique direto na página)
     const msgPesquisa = document.getElementById('msg-pesquisa');
+    const botoesVoto = document.querySelectorAll('.opcao-voto');
 
-    botoesVoto.forEach(btn => {
-        btn.addEventListener('click', () => {
-            botoesVoto.forEach(b => {
+    async function enviarVotoParaServidor(voto) {
+        botoesVoto.forEach(b => {
+            if (b.dataset.voto === voto) {
+                b.style.background = '#E84E24';
+                b.style.color = '#FFFFFF';
+            } else {
                 b.style.background = 'transparent';
                 b.style.color = '#E84E24';
-            });
-            btn.style.background = '#E84E24';
-            btn.style.color = '#FFFFFF';
-            votoSelecionado = btn.dataset.voto;
-            msgPesquisa.textContent = '';
+            }
         });
-    });
 
-    document.getElementById('btnEnviarVoto').addEventListener('click', async () => {
-        if (!votoSelecionado) {
-            msgPesquisa.textContent = 'Por favor, selecione uma opção antes de enviar.';
-            return;
-        }
+        msgPesquisa.textContent = 'Registrando seu voto...';
 
         try {
             const resposta = await fetch('/votar', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ voto: votoSelecionado })
+                body: JSON.stringify({ voto })
             });
             const dados = await resposta.json();
             msgPesquisa.textContent = dados.mensagem;
         } catch (erro) {
             msgPesquisa.textContent = 'Erro ao registrar voto no servidor.';
         }
+    }
+
+    // 1. Captura automática se o usuário veio de um clique no e-mail (?voto=...)
+    const params = new URLSearchParams(window.location.search);
+    const votoDaUrl = params.get('voto');
+    if (votoDaUrl) {
+        enviarVotoParaServidor(votoDaUrl);
+        window.history.replaceState({}, document.title, window.location.pathname + '#secao-pesquisa');
+    }
+
+    // 2. Intercepta cliques manuais caso o usuário vote direto na página web
+    botoesVoto.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            enviarVotoParaServidor(btn.dataset.voto);
+        });
     });
 
     // Botão de Disparo Locaweb com rota relativa
@@ -343,7 +351,7 @@
         const assunto = document.getElementById('input-assunto').value;
         const htmlDoEmail = document.getElementById('area-email').innerHTML;
 
-        if (!confirm('Deseja disparar esta newsletter para os grupos da Somafertil?')) return;
+        if (!confirm('Deseja disparar esta newsletter?')) return;
 
         botao.disabled = true;
         status.textContent = 'Enviando...';
