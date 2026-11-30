@@ -18,7 +18,7 @@ const GRUPOS_LOCAWEB = [
     'fabianorg12@gmail.com'
 ];
 
-// Rota para Envio de E-mail via API HTTP da Brevo (Lê destinatários do Sanity ou lista fixa)
+// Rota para Envio de E-mail via API HTTP da Brevo (Lê destinatários do Sanity ou lista fixa com validação)
 app.post('/enviar-email', async (req, res) => {
     const { assunto, html } = req.body;
 
@@ -34,7 +34,19 @@ app.post('/enviar-email', async (req, res) => {
         const sanityRes = await fetch(sanityUrl);
         const { result: listaSanity } = await sanityRes.json();
 
-        const destinatarios = (listaSanity && listaSanity.length > 0) ? listaSanity : GRUPOS_LOCAWEB;
+        // Seleciona o Sanity se houver itens válidos, senão usa a lista fixa
+        let destinatarios = (listaSanity && Array.isArray(listaSanity) && listaSanity.length > 0)
+            ? listaSanity
+            : GRUPOS_LOCAWEB;
+
+        // Limpa e filtra para garantir que apenas strings de e-mail válidas sejam enviadas no bcc
+        destinatarios = destinatarios
+            .filter(email => typeof email === 'string' && email.trim() !== '')
+            .map(email => email.trim());
+
+        if (destinatarios.length === 0) {
+            return res.status(400).json({ sucesso: false, mensagem: 'Nenhum destinatário válido encontrado para o envio.' });
+        }
 
         const response = await fetch('https://api.brevo.com/v3/smtp/email', {
             method: 'POST',
