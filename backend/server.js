@@ -1,67 +1,23 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const nodemailer = require('nodemailer');
 const path = require('path');
-const fs = require('fs');
 
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 
-// Serve o frontend junto
+// Serve os arquivos estáticos da pasta frontend
 app.use(express.static(path.join(__dirname, '../frontend')));
-
-// Configura o SMTP da Locaweb
-const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT),
-    secure: true,
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-    },
-});
 
 const GRUPOS_LOCAWEB = [
     'salvador.campos@somafertilcaminhoes.com.br',
-    // 'munielly.cardoso@somafertilcaminhoes.com.br',
-    // 'fabricia.damacena@somafertilcaminhoes.com.br',
-    // 'fabianorg12@gmail.com'
+    'munielly.cardoso@somafertilcaminhoes.com.br',
+    'fabricia.damacena@somafertilcaminhoes.com.br',
+    'fabianorg12@gmail.com'
 ];
 
-// Caminho para o arquivo onde os votos serão salvos
-const ARQUIVO_VOTOS = path.join(__dirname, 'votos.json');
-
-// Função para carregar os votos salvos ou iniciar zerado
-function carregarVotos() {
-    try {
-        if (fs.existsSync(ARQUIVO_VOTOS)) {
-            const dados = fs.readFileSync(ARQUIVO_VOTOS, 'utf8');
-            return JSON.parse(dados);
-        }
-    } catch (error) {
-        console.error('Erro ao ler arquivo de votos:', error);
-    }
-    return {
-        "Gostei!": 0,
-        "Mais ou menos": 0,
-        "Não Gostei": 0
-    };
-}
-
-// Função para salvar os votos no arquivo
-function salvarVotos(votos) {
-    try {
-        fs.writeFileSync(ARQUIVO_VOTOS, JSON.stringify(votos, null, 2), 'utf8');
-    } catch (error) {
-        console.error('Erro ao salvar arquivo de votos:', error);
-    }
-}
-
-let contagemVotos = carregarVotos();
-
-// Rota para Envio de E-mail via Locaweb
+// Rota para Envio de E-mail via API HTTP da Brevo (Evita bloqueio de SMTP no Render)
 app.post('/enviar-email', async (req, res) => {
     const { assunto, html } = req.body;
 
@@ -70,24 +26,42 @@ app.post('/enviar-email', async (req, res) => {
     }
 
     try {
-        const info = await transporter.sendMail({
-            from: `"Somafertil News" <${process.env.EMAIL_USER}>`,
-            to: process.env.EMAIL_USER,
-            bcc: GRUPOS_LOCAWEB.join(', '),
-            subject: assunto,
-            html: html,
+        const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+            method: 'POST',
+            headers: {
+                'accept': 'application/json',
+                'api-key': process.env.BREVO_API_KEY,
+                'content-type': 'application/json'
+            },
+            body: JSON.stringify({
+                sender: {
+                    name: 'Somafertil News',
+                    email: process.env.EMAIL_USER // salvador.campos@somafertilcaminhoes.com.br
+                },
+                to: [
+                    { email: process.env.EMAIL_USER }
+                ],
+                bcc: GRUPOS_LOCAWEB.map(email => ({ email })),
+                subject: assunto,
+                htmlContent: html
+            })
         });
 
-        console.log('E-mail disparado! ID:', info.messageId);
-        res.json({ sucesso: true, mensagem: 'Newsletter enviada com sucesso para os grupos!' });
+        const data = await response.json();
+
+        if (response.ok) {
+            console.log('E-mail disparado via Brevo! ID:', data.messageId);
+            res.json({ sucesso: true, mensagem: 'Newsletter enviada com sucesso para os grupos!' });
+        } else {
+            console.error('Erro na API da Brevo:', data);
+            res.status(500).json({ sucesso: false, mensagem: 'Falha ao enviar e-mail pela Brevo. Verifique os logs.' });
+        }
     } catch (error) {
-        console.error('Erro no envio Locaweb:', error);
-        res.status(500).json({ sucesso: false, mensagem: 'Falha ao enviar e-mail. Verifique o terminal.' });
+        console.error('Erro de conexão ao enviar e-mail:', error);
+        res.status(500).json({ sucesso: false, mensagem: 'Erro interno ao conectar com o serviço de e-mail.' });
     }
 });
 
-// Rota para Registrar a Pesquisa de Satisfação
-// Rota para Registrar a Pesquisa de Satisfação direto no Sanity
 // Rota para Registrar a Pesquisa de Satisfação direto no Sanity
 app.post('/votar', async (req, res) => {
     const { voto } = req.body;
@@ -119,9 +93,11 @@ app.post('/votar', async (req, res) => {
         });
 
         if (response.ok) {
-            console.log(`📊 Voto registrado com sucesso no Sanity: [ ${voto} ]`);
+            console.log(`📊 Voto registrado no Sanity: [ ${voto} ]`);
             res.json({ sucesso: true, mensagem: `Obrigado! Seu voto "${voto}" foi registrado com sucesso.` });
         } else {
+            const erroSanity = await response.json();
+            console.error('Erro Sanity:', erroSanity);
             res.status(500).json({ sucesso: false, mensagem: 'Erro ao gravar voto no banco de dados.' });
         }
     } catch (error) {
@@ -130,7 +106,6 @@ app.post('/votar', async (req, res) => {
     }
 });
 
-// Rota para Visualizar a Contagem de Votos
 // Rota para Visualizar a Contagem de Votos direto do Sanity
 app.get('/resultados', async (req, res) => {
     const query = encodeURIComponent(`{
@@ -188,8 +163,8 @@ app.get('/resultados', async (req, res) => {
         res.status(500).send('<h2>Erro ao carregar a contagem de votos do Sanity.</h2>');
     }
 });
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-    console.log(`🚀 Servidor unificado rodando em: http://localhost:${PORT}`);
-    console.log(`📈 Página de resultados disponível em: http://localhost:${PORT}/resultados`);
+    console.log(`🚀 Servidor unificado rodando na porta ${PORT}`);
 });
