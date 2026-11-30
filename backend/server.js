@@ -10,6 +10,7 @@ app.use(express.json({ limit: '10mb' }));
 // Serve os arquivos estáticos da pasta frontend
 app.use(express.static(path.join(__dirname, '../frontend')));
 
+// Lista de segurança caso o Sanity não retorne destinatários
 const GRUPOS_LOCAWEB = [
     'salvador.campos@somafertilcaminhoes.com.br',
     'munielly.cardoso@somafertilcaminhoes.com.br',
@@ -17,7 +18,7 @@ const GRUPOS_LOCAWEB = [
     'fabianorg12@gmail.com'
 ];
 
-// Rota para Envio de E-mail via API HTTP da Brevo (Evita bloqueio de SMTP no Render)
+// Rota para Envio de E-mail via API HTTP da Brevo (Lê destinatários do Sanity ou lista fixa)
 app.post('/enviar-email', async (req, res) => {
     const { assunto, html } = req.body;
 
@@ -26,6 +27,15 @@ app.post('/enviar-email', async (req, res) => {
     }
 
     try {
+        // Busca a lista de e-mails cadastrada no Sanity dinamicamente
+        const query = encodeURIComponent(`*[_type == "destinatarios"] | order(_updatedAt desc)[0].emails`);
+        const sanityUrl = `https://${process.env.SANITY_PROJECT_ID}.api.sanity.io/v2021-10-21/data/query/${process.env.SANITY_DATASET}?query=${query}`;
+
+        const sanityRes = await fetch(sanityUrl);
+        const { result: listaSanity } = await sanityRes.json();
+
+        const destinatarios = (listaSanity && listaSanity.length > 0) ? listaSanity : GRUPOS_LOCAWEB;
+
         const response = await fetch('https://api.brevo.com/v3/smtp/email', {
             method: 'POST',
             headers: {
@@ -36,12 +46,12 @@ app.post('/enviar-email', async (req, res) => {
             body: JSON.stringify({
                 sender: {
                     name: 'Somafertil News',
-                    email: process.env.EMAIL_USER // salvador.campos@somafertilcaminhoes.com.br
+                    email: process.env.EMAIL_USER
                 },
                 to: [
                     { email: process.env.EMAIL_USER }
                 ],
-                bcc: GRUPOS_LOCAWEB.map(email => ({ email })),
+                bcc: destinatarios.map(email => ({ email })),
                 subject: assunto,
                 htmlContent: html
             })
@@ -50,8 +60,8 @@ app.post('/enviar-email', async (req, res) => {
         const data = await response.json();
 
         if (response.ok) {
-            console.log('E-mail disparado via Brevo! ID:', data.messageId);
-            res.json({ sucesso: true, mensagem: 'Newsletter enviada com sucesso para os grupos!' });
+            console.log(`E-mail disparado via Brevo para ${destinatarios.length} destinatários! ID:`, data.messageId);
+            res.json({ sucesso: true, mensagem: `Newsletter enviada com sucesso para ${destinatarios.length} destinatário(s)!` });
         } else {
             console.error('Erro na API da Brevo:', data);
             res.status(500).json({ sucesso: false, mensagem: 'Falha ao enviar e-mail pela Brevo. Verifique os logs.' });
