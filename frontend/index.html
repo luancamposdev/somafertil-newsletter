@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Somafertil Newsletter - Painel e Preview</title>
 </head>
-<body id="topo" style="margin: 0; padding: 0; background-color: #FCEEE8; font-family: 'Segoe UI', Arial, sans-serif; color: #333333;">
+<body id="topo" style="margin: 0; padding: 0; background-color: #FCEEE8; font-family: 'Segoe UI', Arial, sans-serif; color: #333333; scroll-behavior: smooth;">
 
 <!-- Painel de Controle Superior (Exclusivo Administrador: ?admin=somafertil) -->
 <div id="painel-controle" style="background: #1e293b; color: #fff; padding: 15px 30px; display: none; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 9999; box-shadow: 0 4px 12px rgba(0,0,0,0.2); font-family: sans-serif;">
@@ -106,7 +106,7 @@
                             <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top: 20px; margin-bottom: 10px;">
                                 <tr>
                                     <td align="right">
-                                        <a href="#topo-email" style="background-color: #E84E24; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: bold; padding: 8px 18px; border-radius: 20px; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif;">Voltar ao topo</a>
+                                        <a href="#topo" class="link-ancora" style="background-color: #E84E24; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: bold; padding: 8px 18px; border-radius: 20px; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif;">Voltar ao topo</a>
                                     </td>
                                 </tr>
                             </table>
@@ -140,13 +140,13 @@
                             <table align="center" border="0" cellspacing="0" cellpadding="0">
                                 <tr>
                                     <td style="padding: 0 5px;">
-                                        <a href="https://somafertil-newsletter.onrender.com/?voto=Gostei!#secao-pesquisa" style="text-decoration: none; display: inline-block; background: #FFFFFF; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 8px 16px; border-radius: 6px; font-family: 'Segoe UI', Arial, sans-serif;">Gostei!</a>
+                                        <a href="#secao-pesquisa" class="opcao-voto" data-voto="Gostei!" style="text-decoration: none; display: inline-block; background: #FFFFFF; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 8px 16px; border-radius: 6px; font-family: 'Segoe UI', Arial, sans-serif;">Gostei!</a>
                                     </td>
                                     <td style="padding: 0 5px;">
-                                        <a href="https://somafertil-newsletter.onrender.com/?voto=Mais%20ou%20menos#secao-pesquisa" style="text-decoration: none; display: inline-block; background: #FFFFFF; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 8px 16px; border-radius: 6px; font-family: 'Segoe UI', Arial, sans-serif;">Mais ou menos</a>
+                                        <a href="#secao-pesquisa" class="opcao-voto" data-voto="Mais ou menos" style="text-decoration: none; display: inline-block; background: #FFFFFF; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 8px 16px; border-radius: 6px; font-family: 'Segoe UI', Arial, sans-serif;">Mais ou menos</a>
                                     </td>
                                     <td style="padding: 0 5px;">
-                                        <a href="https://somafertil-newsletter.onrender.com/?voto=N%C3%A3o%20Gostei#secao-pesquisa" style="text-decoration: none; display: inline-block; background: #FFFFFF; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 8px 16px; border-radius: 6px; font-family: 'Segoe UI', Arial, sans-serif;">Não Gostei</a>
+                                        <a href="#secao-pesquisa" class="opcao-voto" data-voto="Não Gostei" style="text-decoration: none; display: inline-block; background: #FFFFFF; border: 1px solid #E84E24; color: #E84E24; font-weight: 600; font-size: 13px; padding: 8px 16px; border-radius: 6px; font-family: 'Segoe UI', Arial, sans-serif;">Não Gostei</a>
                                     </td>
                                 </tr>
                             </table>
@@ -264,7 +264,7 @@
 
                     cardsHtml += `
                       <td width="48%" style="vertical-align: top;">
-                        <a href="${card.linkAncora || '#'}" style="text-decoration: none; display: block; border-radius: 8px; overflow: hidden; background: #0056A3 url('${card.imagemUrl || ''}') no-repeat center center; background-size: cover; height: 145px; position: relative;">
+                        <a href="#secao-${i}" class="link-ancora" style="text-decoration: none; display: block; border-radius: 8px; overflow: hidden; background: #0056A3 url('${card.imagemUrl || ''}') no-repeat center center; background-size: cover; height: 145px; position: relative;">
                           <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 86, 163, 0.95) 25%, rgba(0, 0, 0, 0.25) 100%);"></div>
                           <div style="position: relative; z-index: 2; padding: 15px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; color: #FFFFFF;">
                             <h3 style="font-size: 15px; margin: 0 0 4px 0; font-family: 'Segoe UI', Arial, sans-serif;">${card.titulo || ''}</h3>
@@ -281,7 +281,7 @@
 
             if (dados.secoesDestaque) {
                 document.getElementById('container-destaques').innerHTML = dados.secoesDestaque.map((sec, index) => `
-                <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 35px;">
+                <table id="secao-${index}" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 35px; scroll-margin-top: 20px;">
                   <tr>
                     <td>
                       <div style="background-color: #E84E24; color: #FFFFFF; text-align: center; padding: 10px; font-weight: bold; font-size: 14px; letter-spacing: 0.5px; border-radius: 6px 6px 0 0;">
@@ -315,7 +315,7 @@
                             <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top: 15px;">
                               <tr>
                                 <td align="right">
-                                  <a href="#topo-email" style="background-color: #E84E24; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 16px; border-radius: 20px; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif;">Voltar ao topo</a>
+                                  <a href="#topo" class="link-ancora" style="background-color: #E84E24; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 16px; border-radius: 20px; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif;">Voltar ao topo</a>
                                 </td>
                               </tr>
                             </table>
@@ -341,17 +341,55 @@
                 }
             }
 
+            // Ativa a rolagem suave nos elementos recém-criados
+            ativarRolagemSuave();
+
         } catch (erro) {
             console.error('Erro ao buscar dados do Sanity:', erro);
+        }
+    }
+
+    function ativarRolagemSuave() {
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.removeEventListener('click', lidarComCliqueAncora);
+            link.addEventListener('click', lidarComCliqueAncora);
+        });
+    }
+
+    function lidarComCliqueAncora(e) {
+        const alvoId = this.getAttribute('href');
+        if (alvoId === '#topo' || alvoId === '#topo-email') {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (alvoId.length > 1) {
+            const destino = document.querySelector(alvoId);
+            if (destino) {
+                e.preventDefault();
+                destino.scrollIntoView({ behavior: 'smooth' });
+            }
         }
     }
 
     carregarNewsletterDoSanity();
 
     const msgPesquisa = document.getElementById('msg-pesquisa');
+    const botoesVoto = document.querySelectorAll('.opcao-voto');
 
-    async function enviarVotoParaServidor(voto) {
+    async function enviarVotoParaServidor(voto, event) {
+        if (event) event.preventDefault();
+
+        botoesVoto.forEach(b => {
+            if (b.dataset.voto === voto) {
+                b.style.background = '#E84E24';
+                b.style.color = '#FFFFFF';
+            } else {
+                b.style.background = '#FFFFFF';
+                b.style.color = '#E84E24';
+            }
+        });
+
         msgPesquisa.textContent = 'Registrando seu voto...';
+
         try {
             const resposta = await fetch('/votar', {
                 method: 'POST',
@@ -364,6 +402,12 @@
             msgPesquisa.textContent = 'Erro ao registrar voto no servidor.';
         }
     }
+
+    botoesVoto.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            enviarVotoParaServidor(btn.dataset.voto, e);
+        });
+    });
 
     const votoDaUrl = params.get('voto');
     if (votoDaUrl) {
