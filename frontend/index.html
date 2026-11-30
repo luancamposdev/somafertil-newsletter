@@ -102,11 +102,11 @@
                                 </tr>
                             </table>
 
-                            <!-- Botão Voltar ao Topo (Link interno puro) -->
+                            <!-- Botão Voltar ao Topo -->
                             <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top: 20px; margin-bottom: 10px;">
                                 <tr>
                                     <td align="right">
-                                        <a href="#topo" class="link-ancora" style="background-color: #E84E24; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: bold; padding: 8px 18px; border-radius: 20px; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif;">Voltar ao topo</a>
+                                        <a href="https://somafertil-newsletter.onrender.com/#topo" style="background-color: #E84E24; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: bold; padding: 8px 18px; border-radius: 20px; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif;">Voltar ao topo</a>
                                     </td>
                                 </tr>
                             </table>
@@ -133,7 +133,7 @@
                         </td>
                     </tr>
 
-                    <!-- PESQUISA DE SATISFAÇÃO (Vai para link externo para computar o voto) -->
+                    <!-- PESQUISA DE SATISFAÇÃO -->
                     <tr>
                         <td id="secao-pesquisa" style="background-color: #DFE4E8; padding: 25px; text-align: center; border-top: 1px solid #ccc;">
                             <h4 style="color: #E84E24; font-size: 14px; margin: 0 0 15px 0; font-family: 'Segoe UI', Arial, sans-serif;">Pesquisa de satisfação</h4>
@@ -219,7 +219,6 @@
             const dados = result?.newsletter;
             const cab = result?.cabecalho;
 
-            // Aplica configurações da tabela 'cabecalho'
             if (cab) {
                 if (cab.corFundoCabecalho) {
                     document.getElementById('tabela-cabecalho').style.backgroundColor = cab.corFundoCabecalho;
@@ -262,9 +261,10 @@
                     if (i > 0 && i % 2 === 0) cardsHtml += '</tr><tr><td height="15" colspan="3"></td></tr><tr>';
                     else if (i > 0) cardsHtml += '<td width="20"></td>';
 
+                    // URL completa para o e-mail não quebrar ou gerar aviso de link suspeito na Locaweb
                     cardsHtml += `
                       <td width="48%" style="vertical-align: top;">
-                        <a href="#secao-${i}" class="link-ancora" style="text-decoration: none; display: block; border-radius: 8px; overflow: hidden; background: #0056A3 url('${card.imagemUrl || ''}') no-repeat center center; background-size: cover; height: 145px; position: relative;">
+                        <a href="https://somafertil-newsletter.onrender.com/#secao-${i}" style="text-decoration: none; display: block; border-radius: 8px; overflow: hidden; background: #0056A3 url('${card.imagemUrl || ''}') no-repeat center center; background-size: cover; height: 145px; position: relative;">
                           <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 86, 163, 0.95) 25%, rgba(0, 0, 0, 0.25) 100%);"></div>
                           <div style="position: relative; z-index: 2; padding: 15px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; color: #FFFFFF;">
                             <h3 style="font-size: 15px; margin: 0 0 4px 0; font-family: 'Segoe UI', Arial, sans-serif;">${card.titulo || ''}</h3>
@@ -315,7 +315,7 @@
                             <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top: 15px;">
                               <tr>
                                 <td align="right">
-                                  <a href="#topo" class="link-ancora" style="background-color: #E84E24; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 16px; border-radius: 20px; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif;">Voltar ao topo</a>
+                                  <a href="https://somafertil-newsletter.onrender.com/#topo" style="background-color: #E84E24; color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: bold; padding: 6px 16px; border-radius: 20px; display: inline-block; font-family: 'Segoe UI', Arial, sans-serif;">Voltar ao topo</a>
                                 </td>
                               </tr>
                             </table>
@@ -341,7 +341,6 @@
                 }
             }
 
-            // Ativa a rolagem suave nos elementos recém-criados
             ativarRolagemSuave();
 
         } catch (erro) {
